@@ -10,7 +10,7 @@ struct TweaksView: View {
                     header
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("外观与桌面", subtitle: "个性化锁屏与系统交互外观")
+                        ErosionSectionHeader(title: "外观与桌面", subtitle: "个性化锁屏与系统交互外观")
                         LazyVGrid(columns: columns, spacing: 12) {
                             ErosionFeatureCard("自定义锁屏壁纸", subtitle: "导入与管理壁纸包", symbol: "photo.on.rectangle.angled", tint: ErosionTheme.lavender) {
                                 PosterBoardView()
@@ -22,7 +22,7 @@ struct TweaksView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("应用与存储", subtitle: "管理容器、缓存和应用数据")
+                        ErosionSectionHeader(title: "应用与存储", subtitle: "管理容器、缓存和应用数据")
                         LazyVGrid(columns: columns, spacing: 12) {
                             ErosionFeatureCard("应用与游戏存档", subtitle: "备份、暂存与恢复应用数据", symbol: "externaldrive.badge.checkmark", tint: ErosionTheme.mint) {
                                 AppDataBackupView()
@@ -42,7 +42,7 @@ struct TweaksView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("系统底层", subtitle: "MobileGestalt、系统配置与文件操作")
+                        ErosionSectionHeader(title: "系统底层", subtitle: "MobileGestalt、系统配置与文件操作")
                         LazyVGrid(columns: columns, spacing: 12) {
                             if raveSupported() || weOnADebugBuild {
                                 ErosionFeatureCard("MobileGestalt 修改", subtitle: "设备特征、硬件能力与安全备份", symbol: "slider.horizontal.3", tint: ErosionTheme.lavender) {
@@ -59,7 +59,7 @@ struct TweaksView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("诊断与实验室", subtitle: "只读遥测与跨容器辅助工具")
+                        ErosionSectionHeader(title: "诊断与实验室", subtitle: "只读遥测与跨容器辅助工具")
                         LazyVGrid(columns: columns, spacing: 12) {
                             ErosionFeatureCard("[测试] 电池与温控遥测", subtitle: "查看电源状态与温度数据", symbol: "thermometer.medium", tint: ErosionTheme.rose) {
                                 PowerTelemetryView()

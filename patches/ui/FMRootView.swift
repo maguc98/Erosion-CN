@@ -89,7 +89,7 @@ struct FMRootView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("快捷访问", subtitle: "常用文件位置与系统工具")
+                        ErosionSectionHeader(title: "快捷访问", subtitle: "常用文件位置与系统工具")
                         ErosionFeatureCard("开屏广告缓存锁定", subtitle: "应用广告缓存控制", symbol: "lock.shield.fill", tint: ErosionTheme.apricot) {
                             AdCacheBlockerView()
                         }
@@ -107,7 +107,7 @@ struct FMRootView: View {
                     if !navStore.recentFolders.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             HStack {
-                                ErosionSectionHeader("最近访问", subtitle: "快速回到上次打开的目录")
+                                ErosionSectionHeader(title: "最近访问", subtitle: "快速回到上次打开的目录")
                                 Spacer()
                                 Button("清空") {
                                     navStore.clear()
@@ -152,7 +152,7 @@ struct FMRootView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("应用容器", subtitle: "应用数据、插件和共享组空间")
+                        ErosionSectionHeader(title: "应用容器", subtitle: "应用数据、插件和共享组空间")
                         ErosionFeatureCard("应用数据容器", subtitle: "Application Data", symbol: "app.fill", tint: ErosionTheme.accent) {
                             FileBrowserView(path: FSURL.appContainers, isContainer: true)
                         }
@@ -165,7 +165,7 @@ struct FMRootView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ErosionSectionHeader("系统容器", subtitle: "系统守护进程与共享数据目录")
+                        ErosionSectionHeader(title: "系统容器", subtitle: "系统守护进程与共享数据目录")
                         ErosionFeatureCard("守护进程容器", subtitle: "InternalDaemon", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot) {
                             FileBrowserView(path: FSURL.internalDaemons, isContainer: true)
                         }

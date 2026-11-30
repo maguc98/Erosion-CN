@@ -21,7 +21,7 @@ struct SettingsView: View {
 
                     ErosionCard {
                         VStack(alignment: .leading, spacing: 15) {
-                            ErosionSectionHeader("应用偏好")
+                            ErosionSectionHeader(title: "应用偏好")
                             HStack {
                                 Label("界面语言", systemImage: "character.bubble")
                                     .font(.subheadline.weight(.medium))
@@ -78,7 +78,7 @@ struct SettingsView: View {
 
                     ErosionCard {
                         VStack(alignment: .leading, spacing: 13) {
-                            ErosionSectionHeader("关于 Erosion")
+                            ErosionSectionHeader(title: "关于 Erosion")
                             AppInfoCell(build: build)
                             Divider()
                             Text("基于 jailbreak.party 上游构建 · Kianuni 中英双语与防白苹果安全加固版")
@@ -89,7 +89,7 @@ struct SettingsView: View {
 
                     ErosionCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            ErosionSectionHeader("开源项目")
+                            ErosionSectionHeader(title: "开源项目")
                             LinkCreditCell(name: "AppleFlow", description: "零 MitM 的 Apple 智能、PCC 与中文 Siri 极简分流方案 & 在线配置体检台", url: "https://github.com/Kianuni/AppleFlow")
                             Divider()
                             LinkCreditCell(name: "WQGuard", description: "只读开源的 iOS 沙盒越权检测、侧载 IPA 审查与固件 CVE 防护工具", url: "https://github.com/Kianuni/WQGuard")
@@ -102,7 +102,7 @@ struct SettingsView: View {
 
                     ErosionCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            ErosionSectionHeader("开发者与致谢")
+                            ErosionSectionHeader(title: "开发者与致谢")
                             LinkCreditCell(image: Image("lunginspector"), name: "lunginspector", description: "主要开发者与项目维护者", url: "https://github.com/lunginspector")
                             Divider()
                             LinkCreditCell(image: Image("forcequit"), name: "forcequit", description: "worse_query 沙盒逃逸漏洞作者", url: "https://github.com/forcequitOS")
