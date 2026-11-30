@@ -1,13 +1,13 @@
-name: Build Erosion-CN IPA (Gester Dynamic Island)
+name: Build Erosion-CN IPA (Full UI Redesign)
 
 on:
   push:
     branches:
-      - feat/gester-dynamic-island
+      - feat/full-ui-redesign
   workflow_dispatch:
 
 concurrency:
-  group: erosion-cn-gester-dynamic-island-build
+  group: erosion-cn-full-ui-redesign-build
   cancel-in-progress: true
 
 permissions:
@@ -29,9 +29,20 @@ jobs:
           ref: 8cd9895ad1dcb90443e6cec7c98e1a2ebbbe9e82
           path: upstream
 
-      - name: Apply Gester Dynamic Island integration
+      - name: Apply full UI redesign
         run: |
+          mkdir -p upstream/Erosion/UI/Redesign
           cp integration/patches/GestaltView.swift upstream/Erosion/Tweaks/MobileGestalt/GestaltView.swift
+          cp integration/patches/ui/ErosionDesignSystem.swift upstream/Erosion/UI/Redesign/ErosionDesignSystem.swift
+          cp integration/patches/ui/ErosionApp.swift upstream/Erosion/ErosionApp.swift
+          cp integration/patches/ui/ContentView.swift upstream/Erosion/ContentView.swift
+          cp integration/patches/ui/TweaksView.swift upstream/Erosion/Tweaks/TweaksView.swift
+          cp integration/patches/ui/FMRootView.swift upstream/Erosion/FileManager/FMRootView.swift
+          cp integration/patches/ui/SettingsView.swift upstream/Erosion/App/SettingsView.swift
+          cp integration/patches/ui/HeaderLabel.swift upstream/Erosion/UI/Lists/HeaderLabel.swift
+          cp integration/patches/ui/PlainToggle.swift upstream/Erosion/UI/Interactions/PlainToggle.swift
+          cp integration/patches/ui/SectionPlatter.swift upstream/Erosion/UI/Lists/SectionPlatter.swift
+          cp integration/patches/ui/TerminalPlatter.swift upstream/Erosion/UI/Lists/TerminalPlatter.swift
 
       - name: Build unsigned IPA
         working-directory: upstream
@@ -42,7 +53,7 @@ jobs:
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Erosion-CN-Gester-Dynamic-Island
+          name: Erosion-CN-Full-UI-Redesign
           path: upstream/Erosion_*.ipa
           if-no-files-found: error
           retention-days: 14
