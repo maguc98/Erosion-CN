@@ -1,0 +1,44 @@
+name: Build Erosion-CN IPA (Gester Dynamic Island)
+
+on:
+  push:
+    branches:
+      - feat/gester-dynamic-island
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout integration patch
+        uses: actions/checkout@v4
+        with:
+          path: integration
+
+      - name: Checkout pinned Erosion-CN upstream
+        uses: actions/checkout@v4
+        with:
+          repository: Kianuni/Erosion-CN
+          ref: 8cd9895ad1dcb90443e6cec7c98e1a2ebbbe9e82
+          path: upstream
+
+      - name: Apply Gester Dynamic Island integration
+        run: |
+          cp integration/patches/GestaltView.swift upstream/Erosion/Tweaks/MobileGestalt/GestaltView.swift
+
+      - name: Build unsigned IPA
+        working-directory: upstream
+        run: |
+          chmod +x ipabuild.sh
+          ./ipabuild.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Erosion-CN-Gester-Dynamic-Island
+          path: upstream/Erosion_*.ipa
+          if-no-files-found: error
+          retention-days: 14

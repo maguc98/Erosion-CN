@@ -239,3 +239,19 @@ chmod +x ipabuild.sh
 ## 免责声明
 
 本项目仅供 iOS 系统安全研究、逆向工程学习与技术交流使用。请严格遵守所在地法律法规与电信合规要求，切勿用于任何非法用途；开发者不对因使用本软件造成的任何数据丢失、功能异常或售后问题承担责任。
+
+
+## Gester Dynamic Island integration
+
+此分支通过 GitHub Actions 将本仓库的 MobileGestalt 页面补丁叠加到上游
+[Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN) 的固定提交
+`8cd9895ad1dcb90443e6cec7c98e1a2ebbbe9e82`，再自动构建未签名 IPA。
+
+新增项目：
+- 灵动岛开关与 Model / position 选择菜单
+- Original 原厂恢复
+- iPhone 16 Pro Max、iPhone 17 Pro Max、iPhone 18 Pro Max 预设
+- iPhone Duo 自定义 subtype 输入
+- 保留上游安全写入、变更预览与回读校验链路
+
+说明：16/17 Pro Max 使用 Gester 当前实现的 2868；18 Pro Max 的 2670 沿用上游当前实验性屏幕子类型候选。iPhone Duo 为双屏设备，暂不把屏幕分辨率冒充 MobileGestalt subtype，需手动提供已验证的值。
