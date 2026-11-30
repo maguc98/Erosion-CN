@@ -31,6 +31,7 @@ struct GestaltView: View {
     @State private var mgIslandSubtypeOverride: Int? = nil
     @State private var showCustomIslandSubtypeSheet = false
     @State private var customIslandSubtypeText = ""
+    @State private var pendingIslandPresetTitle = ""
     @AppStorage("mgIslandPresetTitle") private var mgIslandPresetTitle = ""
     
     @State private var showInfoSheet = false
@@ -52,6 +53,8 @@ struct GestaltView: View {
     }
 
     private var dynamicIslandModelLabel: String {
+        if mgIslandSubtypeOverride == 0 { return "Original (\(mgOgSubtype))" }
+        if !pendingIslandPresetTitle.isEmpty { return pendingIslandPresetTitle }
         if !mgIslandPresetTitle.isEmpty { return mgIslandPresetTitle }
         if currentIslandSubtype == mgOgSubtype { return "Original (\(mgOgSubtype))" }
         switch currentIslandSubtype {
@@ -76,13 +79,13 @@ struct GestaltView: View {
     private func setDynamicIslandSubtype(_ value: Int, label: String) {
         guard value > 0 else { return }
         mgIslandSubtypeOverride = value
-        mgIslandPresetTitle = label
+        pendingIslandPresetTitle = label
         store.mgKeyBinding([MGKey.island]).wrappedValue = true
     }
 
     private func restoreOriginalDynamicIsland() {
         mgIslandSubtypeOverride = 0
-        mgIslandPresetTitle = ""
+        pendingIslandPresetTitle = ""
         store.restoreOrRemoveKey(MGKey.island)
         store.objectWillChange.send()
     }
@@ -769,6 +772,11 @@ struct GestaltView: View {
                     Menu {
                         Button {
                             store.mgCurrentDict = mgLoadData()
+                if mgIslandSubtypeOverride != nil {
+                    mgIslandPresetTitle = pendingIslandPresetTitle
+                    pendingIslandPresetTitle = ""
+                    mgIslandSubtypeOverride = nil
+                }
                             Haptic.shared.play(.soft)
                         } label: {
                             Label("放弃未保存修改", systemImage: "arrow.counterclockwise")
