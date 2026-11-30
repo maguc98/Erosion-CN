@@ -87,8 +87,7 @@ struct GestaltView: View {
     private func restoreOriginalDynamicIsland() {
         mgIslandSubtypeOverride = 0
         pendingIslandPresetTitle = ""
-        store.restoreOrRemoveKey(MGKey.island)
-        store.objectWillChange.send()
+        store.mgKeyBinding([MGKey.island]).wrappedValue = false
     }
 
     private func applyCustomIslandSubtype() {
