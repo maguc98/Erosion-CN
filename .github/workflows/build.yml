@@ -6,6 +6,10 @@ on:
       - feat/gester-dynamic-island
   workflow_dispatch:
 
+concurrency:
+  group: erosion-cn-gester-dynamic-island-build
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
