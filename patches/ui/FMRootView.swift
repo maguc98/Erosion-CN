@@ -32,7 +32,7 @@ struct FMRootView: View {
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 21) {
+                VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("FILES")
                             .font(.caption.weight(.bold))
@@ -41,7 +41,7 @@ struct FMRootView: View {
                         HStack(alignment: .center) {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("文件浏览")
-                                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                                    .font(.system(size: 28, weight: .bold, design: .rounded))
                                 Text("浏览应用容器与系统目录")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -177,7 +177,7 @@ struct FMRootView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
                 .padding(.horizontal, 18)
-                .padding(.top, 14)
+                .padding(.top, 10)
                 .padding(.bottom, 132)
             }
             .background(ErosionTheme.canvas.ignoresSafeArea())
