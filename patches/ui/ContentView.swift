@@ -72,7 +72,7 @@ struct ContentView: View {
                     )
                     ErosionCard(padding: 12) {
                         LogView()
-                            .frame(height: 218)
+                            .frame(height: 190)
                             .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                     }
 
@@ -87,9 +87,9 @@ struct ContentView: View {
                             Label(isEnglish ? "Respring" : "注销设备", systemImage: "arrow.clockwise")
                                 .font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 15)
+                                .padding(.vertical, 12)
                                 .foregroundStyle(ErosionTheme.accent)
-                                .background(ErosionTheme.accent.opacity(0.11), in: RoundedRectangle(cornerRadius: 17))
+                                .background(ErosionTheme.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
 
@@ -101,7 +101,7 @@ struct ContentView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 15)
                                 .foregroundStyle(ErosionTheme.rose)
-                                .background(ErosionTheme.rose.opacity(0.11), in: RoundedRectangle(cornerRadius: 17))
+                                .background(ErosionTheme.rose.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
                     }
