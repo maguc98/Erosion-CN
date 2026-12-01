@@ -198,6 +198,7 @@ struct GestaltView: View {
                     }
                     .padding(.vertical, 2)
                 }
+                .modifier(SectionPlatter())
                 Section {
                     if mgOverrideGates {
                         HStack {
@@ -249,6 +250,7 @@ struct GestaltView: View {
                 } header: {
                     HeaderLabel(L("外观与显示特征"), symbol: "paintbrush.pointed")
                 }
+                .modifier(SectionPlatter())
                 
                 Section {
                     PlainToggle(L("启用灵动岛"), minVrs: 19.0, isOn: dynamicIslandToggleBinding)
@@ -282,6 +284,7 @@ struct GestaltView: View {
                 } footer: {
                     Text(L("16/17 Pro Max 使用 2868 subtype；18 Pro Max 的 2670 为实验值。iPhone Duo 是双屏设备，暂无经验证的统一 subtype，请手动输入已确认的整数。"))
                 }
+                .modifier(SectionPlatter())
 
                 if !isDynamIslandHD() || !isAODHD() || !isBootChimeHD() || !isChargeLimitHD() || mgOverrideGates {
                     Section {
@@ -300,6 +303,7 @@ struct GestaltView: View {
                     } header: {
                         HeaderLabel(L("硬件特性解锁"), symbol: "gearshape")
                     }
+                .modifier(SectionPlatter())
                 }
                 
                 Section {
@@ -315,6 +319,7 @@ struct GestaltView: View {
                         Text("已自动锁定：Apple 内部安装模式与 Apple 智能互斥，开启会导致原生 AI 机型无法激活 Apple 智能。")
                     }
                 }
+                .modifier(SectionPlatter())
                 
                 Section {
                     AppleIntelligenceCheckupCard(store: store, hasWriteAccess: hasWriteAccess) {
@@ -474,6 +479,7 @@ struct GestaltView: View {
                 } footer: {
                     Text("注：原生支持 Apple 智能的机型默认隐藏旧机型专用的“Apple 智能总开关”与“机型伪装”（国行机型仅需开启“解除地区限制”与下方“green-tea 底层限制”即可激活）；“解锁 iOS 27 进阶 AI 能力”将根据当前机型与固件版本实时展示开关或原生状态。")
                 }
+                .modifier(SectionPlatter())
 
                 Section {
                     let greenTeaReady = store.canModifyGreenTeaCache()
@@ -531,6 +537,7 @@ struct GestaltView: View {
                 } footer: {
                     Text("运行时从本机内存中的 libMobileGestalt.dylib 实时解析偏移并严格核对 CacheUUID、长度与有效位；解析失败时严禁修改任何字节。注意：在 iOS 26/27 中，解除 green-tea 或将“无线局域网”改为“Wi-Fi”均会切换为国际版“蜂窝数据”开关逻辑（隐藏单应用“不允许联网”）。应用本组开关后请手动重启手机生效。")
                 }
+                .modifier(SectionPlatter())
 
                 Section {
                     featureSlotRow(
@@ -567,6 +574,7 @@ struct GestaltView: View {
                 } footer: {
                     Text("本组能力由设备树 (IODeviceTree) 映射至二进制 CacheData 布尔槽位，必须通过动态槽位偏移直接写入 CacheData 才能绕过系统 _MGCacheSetValueForKey 有效性短路检查。本机已原生开启的硬件能力会自动锁定以防误关降级；应用后请手动重启手机生效。")
                 }
+                .modifier(SectionPlatter())
 
                 Section {
                     HStack(alignment: .top, spacing: 10) {
@@ -773,6 +781,7 @@ struct GestaltView: View {
                 } footer: {
                     Text("所有标记 [测试特性] 的开关均严格运行在已校验的 8 字节布尔 CacheData 槽位内（零白苹果风险），但实际功能效果取决于本机协处理器与系统版本；修改后需手动重启手机生效。")
                 }
+                .modifier(SectionPlatter())
                 
                 Section {
                     if !isCrashDectHD() || mgOverrideGates {
@@ -796,6 +805,7 @@ struct GestaltView: View {
                 } header: {
                     HeaderLabel(L("系统设置偏好面板"), symbol: "gear")
                 }
+                .modifier(SectionPlatter())
                 
                 if machineName().contains("iPad") || mgOverrideGates {
                     Section {
@@ -807,6 +817,7 @@ struct GestaltView: View {
                     } header: {
                         HeaderLabel(L("iPadOS 多任务特性"), symbol: "ipad")
                     }
+                .modifier(SectionPlatter())
                 }
             }
             .padding(.horizontal, 16)
@@ -894,6 +905,7 @@ struct GestaltView: View {
                                 } header: {
                                     HeaderLabel(L("数据备份与导出"), symbol: "loupe")
                                 }
+                .modifier(SectionPlatter())
                                 
                                 Section {
                                     PlainToggle(L("显示被隐藏的修改项"), infoType: .warning, infoMessage: MGMsg.hidTweakWarn, isOn: $mgOverrideGates)
@@ -915,6 +927,7 @@ struct GestaltView: View {
                                 } footer: {
                                     Text("防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失原厂初始备份。")
                                 }
+                .modifier(SectionPlatter())
                             }
             .modifier(ErosionSecondaryListStyle())
                             .navigationTitle("Gestalt 设置")
@@ -1037,6 +1050,7 @@ struct GestaltView: View {
                         } footer: {
                             Text("点击“确认写入”后将自动备份当前缓存、执行原位写入并进行完整读回校验；若校验异常将自动回滚原文件。")
                         }
+                .modifier(SectionPlatter())
                     }
                     .navigationTitle("变更对比预览")
                     .navigationBarTitleDisplayMode(.inline)
@@ -1081,6 +1095,7 @@ struct GestaltView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
+                .modifier(SectionPlatter())
                     }
                     .navigationTitle("自定义 subtype")
                     .toolbar {
