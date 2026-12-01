@@ -9,14 +9,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("PREFERENCES")
                             .font(.caption.weight(.bold))
                             .tracking(2)
                             .foregroundStyle(ErosionTheme.accent)
                         Text("设置")
-                            .font(.system(size: 30, weight: .bold, design: .rounded))
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
                     }
 
                     ErosionCard {
@@ -129,7 +129,7 @@ struct SettingsView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
                 .padding(.horizontal, 18)
-                .padding(.top, 14)
+                .padding(.top, 10)
                 .padding(.bottom, 26)
             }
             .background(ErosionTheme.canvas.ignoresSafeArea())
