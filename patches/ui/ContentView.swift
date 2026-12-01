@@ -160,60 +160,45 @@ struct ContentView: View {
     }
 
     private var deviceHero: some View {
-        VStack(alignment: .leading, spacing: 15) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
-                ErosionTag(
-                    title: isEnglish ? "DEVICE OVERVIEW" : "设备概览",
-                    symbol: "iphone",
-                    tint: .white,
-                    darkText: true
-                )
+                Label(isEnglish ? "DEVICE" : "设备信息", systemImage: "iphone")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(ErosionTheme.accent)
                 Spacer()
-                Image(systemName: "sparkles")
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.75))
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(ErosionTheme.mint)
             }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(machineName())
-                    .font(.system(size: 27, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                Text("\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)  ·  \(buildNumber())")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.82))
-            }
-
-            HStack(spacing: 8) {
-                ErosionTag(title: isEnglish ? "Local tools" : "本地工具", symbol: "cpu", tint: .white, darkText: true)
-                ErosionTag(title: isEnglish ? "Safety checks" : "安全校验", symbol: "checkmark.shield", tint: .white, darkText: true)
-            }
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            RoundedRectangle(cornerRadius: 27, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 0.20, green: 0.47, blue: 0.69),
-                            Color(red: 0.39, green: 0.43, blue: 0.70),
-                            Color(red: 0.54, green: 0.46, blue: 0.73)
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .overlay(alignment: .bottomTrailing) {
-                    Circle()
-                        .fill(.white.opacity(0.07))
-                        .frame(width: 170, height: 170)
-                        .offset(x: 48, y: 62)
-                        .blur(radius: 1)
+            HStack(alignment: .center, spacing: 14) {
+                Image(systemName: "iphone.gen3")
+                    .font(.system(size: 31, weight: .medium))
+                    .foregroundStyle(ErosionTheme.accent)
+                    .frame(width: 58, height: 58)
+                    .background(ErosionTheme.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 16))
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(machineName())
+                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    Text("\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)  ·  \(buildNumber())")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 27, style: .continuous))
+                Spacer(minLength: 0)
+            }
+            Divider()
+            HStack(spacing: 8) {
+                Label(isEnglish ? "Local tools" : "本地工具", systemImage: "cpu")
+                Spacer()
+                Label(isEnglish ? "Safety checks" : "安全校验", systemImage: "checkmark.shield")
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.secondary)
         }
+        .padding(16)
+        .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(ErosionTheme.border, lineWidth: 1))
     }
 
     private func promptGlobalFactoryRestore() {
