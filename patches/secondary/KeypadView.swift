@@ -92,6 +92,7 @@ struct KeypadView: View {
         }
         .navigationTitle(isPad() ? "" : L("拨号键盘美化"))
         .frame(maxWidth: 325)
+        .modifier(ErosionSecondaryPageStyle())
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
