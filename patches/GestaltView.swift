@@ -108,30 +108,50 @@ struct GestaltView: View {
     
     var body: some View {
         ScrollView(showsIndicators: false) {
-            LazyVStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("MOBILEGESTALT")
-                        .font(.caption.weight(.bold))
-                        .tracking(2)
-                        .foregroundStyle(.white.opacity(0.78))
-                    Text("设备特征控制台")
-                        .font(.system(size: 27, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                    Text("管理设备身份、硬件能力与系统功能开关")
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.82))
-                    HStack(spacing: 7) {
-                        ErosionTag(title: "原厂备份", symbol: "shield.lefthalf.filled", tint: .white, darkText: true)
-                        ErosionTag(title: "写后校验", symbol: "checkmark.seal", tint: .white, darkText: true)
+                    Text("MobileGestalt")
+                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text("设备特征修改与能力解锁")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 4)
+                .padding(.top, 8)
+
+                HStack(spacing: 14) {
+                    Image(systemName: "iphone")
+                        .font(.system(size: 30, weight: .regular))
+                        .foregroundStyle(ErosionTheme.accent)
+                        .frame(width: 62, height: 72)
+                        .background(ErosionTheme.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("当前设备")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        Text(machineName())
+                            .font(.system(size: 21, weight: .bold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        HStack(spacing: 8) {
+                            Text("iOS \(UIDevice.current.systemVersion)")
+                            Text("·")
+                            Text(buildNumber())
+                        }
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     }
-                    .padding(.top, 4)
+                    Spacer(minLength: 0)
                 }
-                .padding(18)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(LinearGradient(colors: [ErosionTheme.accent, ErosionTheme.lavender], startPoint: .topLeading, endPoint: .bottomTrailing))
-                }
+                .padding(14)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.primary.opacity(0.045), lineWidth: 1))
+
                 Section {
                     NavigationLink {
                         MGInspectorView(store: store)
@@ -793,7 +813,7 @@ struct GestaltView: View {
             .padding(.top, 14)
             .padding(.bottom, 28)
         }
-        .background(ErosionTheme.canvas.ignoresSafeArea())
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .navigationTitle("MobileGestalt")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
