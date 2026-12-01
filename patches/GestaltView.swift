@@ -896,6 +896,7 @@ struct GestaltView: View {
                                     Text("防白苹果安全协议已永久锁定无零字节窗口原位覆盖（pwrite + F_FULLFSYNC）与系统级安全金库双备份冗余，即使侧载掉签卸载重装应用也不会丢失原厂初始备份。")
                                 }
                             }
+            .modifier(ErosionSecondaryListStyle())
                             .navigationTitle("Gestalt 设置")
                             .fileImporter(
                                 isPresented: $showBackupImporter,
