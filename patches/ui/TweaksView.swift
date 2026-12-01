@@ -7,7 +7,7 @@ struct TweaksView: View {
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 16) {
                     header
 
                     VStack(alignment: .leading, spacing: 12) {
@@ -95,7 +95,7 @@ struct TweaksView: View {
                     )
                 }
                 .padding(.horizontal, 18)
-                .padding(.top, 14)
+                .padding(.top, 10)
                 .padding(.bottom, 132)
             }
             .background(ErosionTheme.canvas.ignoresSafeArea())
@@ -110,7 +110,7 @@ struct TweaksView: View {
                 .tracking(2)
                 .foregroundStyle(ErosionTheme.accent)
             Text("功能中心")
-                .font(.system(size: 30, weight: .bold, design: .rounded))
+                .font(.system(size: 28, weight: .bold, design: .rounded))
             Text("按类别整理所有工具，点开即可进入对应功能。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
