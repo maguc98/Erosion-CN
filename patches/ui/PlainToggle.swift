@@ -49,10 +49,9 @@ struct PlainToggle: View {
             Toggle(isOn: $isOn) {
                 HStack(spacing: 12) {
                     Image(systemName: resolvedIcon)
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundStyle(ErosionTheme.accent)
-                        .frame(width: 38, height: 38)
-                        .background(ErosionTheme.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .font(.system(size: 20, weight: .regular))
+                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .frame(width: 34, height: 38)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(text.loc)
                             .font(.system(size: 16, weight: .semibold))
@@ -79,7 +78,7 @@ struct PlainToggle: View {
                 }
             }
             .tint(ErosionTheme.accent)
-            .padding(.vertical, 7)
+            .padding(.vertical, 10)
         }
     }
 }
