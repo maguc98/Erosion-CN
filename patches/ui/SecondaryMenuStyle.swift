@@ -8,6 +8,7 @@ struct ErosionSecondaryListStyle: ViewModifier {
             .background(ErosionTheme.canvas.ignoresSafeArea())
             .environment(\.defaultMinListRowHeight, 48)
             .environment(\.defaultMinListHeaderHeight, 24)
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 78) }
     }
 }
 
