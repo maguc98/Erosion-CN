@@ -7,17 +7,14 @@ enum cornerRad {
     static var platter: CGFloat { 22 }
 }
 
+// Native grouped-settings surface: subtle section background, not individual card tiles.
 struct SectionPlatter: ViewModifier {
     init() {}
 
     func body(content: Content) -> some View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: cornerRad.platter, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: cornerRad.platter, style: .continuous)
-                    .stroke(ErosionTheme.border, lineWidth: 1)
-            }
+            .padding(.horizontal, 4)
+            .padding(.vertical, 5)
     }
 }
