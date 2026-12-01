@@ -178,7 +178,7 @@ struct FMRootView: View {
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 14)
-                .padding(.bottom, 26)
+                .padding(.bottom, 132)
             }
             .background(ErosionTheme.canvas.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
