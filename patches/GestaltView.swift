@@ -822,7 +822,8 @@ struct GestaltView: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 14)
-            .padding(.bottom, 28)
+            .padding(.bottom, 190)
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 90) }
         }
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .navigationTitle("MobileGestalt")
