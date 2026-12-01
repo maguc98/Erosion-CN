@@ -1,10 +1,3 @@
-//
-//  FMRootView.swift
-//  Erosion
-//
-//  Created by lunginspector on 8/26/26.
-//
-
 import SwiftUI
 import Darwin
 import UIKit
@@ -39,7 +32,7 @@ struct FMRootView: View {
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 19) {
+                VStack(alignment: .leading, spacing: 21) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("FILES")
                             .font(.caption.weight(.bold))
@@ -90,16 +83,16 @@ struct FMRootView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         ErosionSectionHeader(title: "快捷访问", subtitle: "常用文件位置与系统工具")
-                        ErosionFeatureCard("开屏广告缓存锁定", subtitle: "应用广告缓存控制", symbol: "lock.shield.fill", tint: ErosionTheme.apricot) {
+                        ErosionFeatureCard("开屏广告缓存锁定", subtitle: "应用广告缓存控制", symbol: "lock.shield.fill", tint: ErosionTheme.apricot, wideLayout: true) {
                             AdCacheBlockerView()
                         }
-                        ErosionFeatureCard("MobileGestalt 缓存目录", subtitle: "查看当前设备特征缓存位置", symbol: "cpu", tint: ErosionTheme.lavender) {
+                        ErosionFeatureCard("MobileGestalt 缓存目录", subtitle: "查看当前设备特征缓存位置", symbol: "cpu", tint: ErosionTheme.lavender, wideLayout: true) {
                             FileBrowserView(path: MGURL.fsGestaltURL.deletingLastPathComponent(), shouldGrant: true)
                         }
-                        ErosionFeatureCard("系统配置描述文件", subtitle: "打开 ConfigurationProfiles 目录", symbol: "doc.badge.gearshape", tint: ErosionTheme.mint) {
+                        ErosionFeatureCard("系统配置描述文件", subtitle: "打开 ConfigurationProfiles 目录", symbol: "doc.badge.gearshape", tint: ErosionTheme.mint, wideLayout: true) {
                             FileBrowserView(path: FSURL.configProfiles, shouldGrant: true)
                         }
-                        ErosionFeatureCard("本应用 Documents", subtitle: "查看 Erosion 本地文档与导出文件", symbol: "doc.text", tint: ErosionTheme.accent) {
+                        ErosionFeatureCard("本应用 Documents", subtitle: "查看 Erosion 本地文档与导出文件", symbol: "doc.text", tint: ErosionTheme.accent, wideLayout: true) {
                             FileBrowserView(path: URL.documentsDirectory)
                         }
                     }
@@ -145,6 +138,7 @@ struct FMRootView: View {
                                             .contentShape(Rectangle())
                                         }
                                         .buttonStyle(.plain)
+                                        .accessibilityElement(children: .combine)
                                     }
                                 }
                             }
@@ -153,26 +147,26 @@ struct FMRootView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         ErosionSectionHeader(title: "应用容器", subtitle: "应用数据、插件和共享组空间")
-                        ErosionFeatureCard("应用数据容器", subtitle: "Application Data", symbol: "app.fill", tint: ErosionTheme.accent) {
+                        ErosionFeatureCard("应用数据容器", subtitle: "Application Data", symbol: "app.fill", tint: ErosionTheme.accent, wideLayout: true) {
                             FileBrowserView(path: FSURL.appContainers, isContainer: true)
                         }
-                        ErosionFeatureCard("插件数据容器", subtitle: "Plug-in Containers", symbol: "puzzlepiece.extension.fill", tint: ErosionTheme.lavender) {
+                        ErosionFeatureCard("插件数据容器", subtitle: "Plug-in Containers", symbol: "puzzlepiece.extension.fill", tint: ErosionTheme.lavender, wideLayout: true) {
                             FileBrowserView(path: FSURL.appPlugins, isContainer: true)
                         }
-                        ErosionFeatureCard("共享应用组", subtitle: "App Groups", symbol: "square.3.layers.3d", tint: ErosionTheme.mint) {
+                        ErosionFeatureCard("共享应用组", subtitle: "App Groups", symbol: "square.3.layers.3d", tint: ErosionTheme.mint, wideLayout: true) {
                             FileBrowserView(path: FSURL.appGroup, isContainer: true)
                         }
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
                         ErosionSectionHeader(title: "系统容器", subtitle: "系统守护进程与共享数据目录")
-                        ErosionFeatureCard("守护进程容器", subtitle: "InternalDaemon", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot) {
+                        ErosionFeatureCard("守护进程容器", subtitle: "InternalDaemon", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot, wideLayout: true) {
                             FileBrowserView(path: FSURL.internalDaemons, isContainer: true)
                         }
-                        ErosionFeatureCard("系统数据容器", subtitle: "System Data", symbol: "externaldrive.fill", tint: ErosionTheme.rose) {
+                        ErosionFeatureCard("系统数据容器", subtitle: "System Data", symbol: "externaldrive.fill", tint: ErosionTheme.rose, wideLayout: true) {
                             FileBrowserView(path: FSURL.systemData, isContainer: true)
                         }
-                        ErosionFeatureCard("系统共享组容器", subtitle: "SystemGroup", symbol: "square.stack.3d.up.fill", tint: ErosionTheme.lavender) {
+                        ErosionFeatureCard("系统共享组容器", subtitle: "SystemGroup", symbol: "square.stack.3d.up.fill", tint: ErosionTheme.lavender, wideLayout: true) {
                             FileBrowserView(path: FSURL.sysGroup, isContainer: true)
                         }
                     }

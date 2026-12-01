@@ -2,11 +2,12 @@ import SwiftUI
 
 struct TweaksView: View {
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    private var hasMobileGestalt: Bool { raveSupported() || weOnADebugBuild }
 
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 22) {
                     header
 
                     VStack(alignment: .leading, spacing: 12) {
@@ -30,30 +31,40 @@ struct TweaksView: View {
                             ErosionFeatureCard("容器缓存扫描", subtitle: "扫描并清理应用缓存", symbol: "shippingbox.fill", tint: ErosionTheme.accent) {
                                 CacheCleanerView()
                             }
-                            ErosionFeatureCard(
-                                LocalizationManager.isEnglish ? "Splash Ad Cache Blocker" : "开屏广告缓存锁定",
-                                subtitle: "管理应用开屏广告缓存",
-                                symbol: "lock.shield.fill",
-                                tint: ErosionTheme.apricot
-                            ) {
-                                AdCacheBlockerView()
-                            }
+                        }
+                        ErosionFeatureCard(
+                            LocalizationManager.isEnglish ? "Splash Ad Cache Blocker" : "开屏广告缓存锁定",
+                            subtitle: "管理应用开屏广告缓存",
+                            symbol: "lock.shield.fill",
+                            tint: ErosionTheme.apricot,
+                            wideLayout: true
+                        ) {
+                            AdCacheBlockerView()
                         }
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
                         ErosionSectionHeader(title: "系统底层", subtitle: "MobileGestalt、系统配置与文件操作")
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            if raveSupported() || weOnADebugBuild {
+                        if hasMobileGestalt {
+                            LazyVGrid(columns: columns, spacing: 12) {
                                 ErosionFeatureCard("MobileGestalt 修改", subtitle: "设备特征、硬件能力与安全备份", symbol: "slider.horizontal.3", tint: ErosionTheme.lavender) {
                                     GestaltView()
                                 }
+                                ErosionFeatureCard("系统配置与监管", subtitle: "锁屏信息与配置描述文件", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot) {
+                                    ConfigView()
+                                }
                             }
-                            ErosionFeatureCard("系统配置与监管", subtitle: "锁屏信息与配置描述文件", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot) {
-                                ConfigView()
-                            }
-                            ErosionFeatureCard("任意文件替换", subtitle: "受控的文件替换与操作", symbol: "arrow.left.arrow.right", tint: ErosionTheme.mint) {
+                            ErosionFeatureCard("任意文件替换", subtitle: "受控的文件替换与操作", symbol: "arrow.left.arrow.right", tint: ErosionTheme.mint, wideLayout: true) {
                                 OperationsView()
+                            }
+                        } else {
+                            LazyVGrid(columns: columns, spacing: 12) {
+                                ErosionFeatureCard("系统配置与监管", subtitle: "锁屏信息与配置描述文件", symbol: "gearshape.2.fill", tint: ErosionTheme.apricot) {
+                                    ConfigView()
+                                }
+                                ErosionFeatureCard("任意文件替换", subtitle: "受控的文件替换与操作", symbol: "arrow.left.arrow.right", tint: ErosionTheme.mint) {
+                                    OperationsView()
+                                }
                             }
                         }
                     }
@@ -103,6 +114,7 @@ struct TweaksView: View {
             Text("按类别整理所有工具，点开即可进入对应功能。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

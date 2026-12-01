@@ -10,6 +10,8 @@ enum ErosionTheme {
     static let surface = Color(uiColor: .secondarySystemGroupedBackground)
     static let secondarySurface = Color(uiColor: .tertiarySystemGroupedBackground)
     static let border = Color.primary.opacity(0.055)
+    static let cardShadow = Color.black.opacity(0.035)
+    static let cardRadius: CGFloat = 22
 }
 
 struct ErosionCard<Content: View>: View {
@@ -25,11 +27,12 @@ struct ErosionCard<Content: View>: View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(padding)
-            .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+            .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: ErosionTheme.cardRadius, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 23, style: .continuous)
+                RoundedRectangle(cornerRadius: ErosionTheme.cardRadius, style: .continuous)
                     .stroke(ErosionTheme.border, lineWidth: 1)
             }
+            .shadow(color: ErosionTheme.cardShadow, radius: 11, x: 0, y: 4)
     }
 }
 
@@ -37,8 +40,18 @@ struct ErosionSectionHeader: View {
     let title: String
     var subtitle: String? = nil
 
+    init(_ title: String, subtitle: String? = nil) {
+        self.title = title
+        self.subtitle = subtitle
+    }
+
+    init(title: String, subtitle: String? = nil) {
+        self.title = title
+        self.subtitle = subtitle
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.system(.title3, design: .rounded).weight(.bold))
                 .foregroundStyle(.primary)
@@ -46,11 +59,12 @@ struct ErosionSectionHeader: View {
                 Text(subtitle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 2)
-        .padding(.top, 4)
+        .padding(.top, 3)
     }
 }
 
@@ -88,8 +102,8 @@ struct ErosionNoticeCard: View {
             Image(systemName: symbol)
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(tint)
-                .frame(width: 34, height: 34)
-                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .frame(width: 36, height: 36)
+                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 5) {
                 Text(title)
                     .font(.subheadline.weight(.bold))
@@ -101,13 +115,14 @@ struct ErosionNoticeCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(15)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(tint.opacity(0.18), lineWidth: 1)
         }
+        .shadow(color: ErosionTheme.cardShadow, radius: 9, x: 0, y: 3)
     }
 }
 
@@ -116,6 +131,7 @@ struct ErosionFeatureCard<Destination: View>: View {
     let subtitle: String
     let symbol: String
     var tint: Color = ErosionTheme.accent
+    var wideLayout: Bool = false
     let destination: Destination
 
     init(
@@ -123,57 +139,98 @@ struct ErosionFeatureCard<Destination: View>: View {
         subtitle: String,
         symbol: String,
         tint: Color = ErosionTheme.accent,
+        wideLayout: Bool = false,
         @ViewBuilder destination: () -> Destination
     ) {
         self.title = title
         self.subtitle = subtitle
         self.symbol = symbol
         self.tint = tint
+        self.wideLayout = wideLayout
         self.destination = destination()
     }
 
     var body: some View {
         NavigationLink(destination: destination) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Image(systemName: symbol)
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundStyle(tint)
-                        .frame(width: 42, height: 42)
-                        .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    Spacer(minLength: 0)
-                    Image(systemName: "arrow.up.right")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.tertiary)
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.primary)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
+            Group {
+                if wideLayout {
+                    HStack(spacing: 13) {
+                        iconBadge
+                        VStack(alignment: .leading, spacing: 4) {
+                            titleLabel
+                            subtitleLabel
+                        }
+                        Spacer(minLength: 4)
+                        arrowIndicator
+                    }
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 14)
+                    .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
+                } else {
+                    VStack(alignment: .leading, spacing: 11) {
+                        HStack {
+                            iconBadge
+                            Spacer(minLength: 0)
+                            arrowIndicator
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            titleLabel
+                            subtitleLabel
+                        }
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, minHeight: 132, alignment: .leading)
                 }
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 128, alignment: .leading)
             .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 21, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 21, style: .continuous)
                     .stroke(ErosionTheme.border, lineWidth: 1)
             }
+            .shadow(color: ErosionTheme.cardShadow, radius: 9, x: 0, y: 3)
             .contentShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    private var iconBadge: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: 43, height: 43)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var titleLabel: some View {
+        Text(title)
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(.primary)
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var subtitleLabel: some View {
+        Text(subtitle)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(wideLayout ? 1 : 2)
+            .truncationMode(.tail)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var arrowIndicator: some View {
+        Image(systemName: "arrow.up.right")
+            .font(.system(size: 10, weight: .bold))
+            .foregroundStyle(.tertiary)
+            .frame(width: 26, height: 26)
+            .background(ErosionTheme.secondarySurface, in: Circle())
     }
 }
 
 struct ErosionTabBar: View {
     @Binding var selection: Int
+    @Namespace private var tabAnimation
+
     private let tabs: [(title: String, symbol: String)] = [
         ("主页", "square.grid.2x2.fill"),
         ("功能", "slider.horizontal.3"),
@@ -181,32 +238,33 @@ struct ErosionTabBar: View {
     ]
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             ForEach(tabs.indices, id: \.self) { index in
                 Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
+                    withAnimation(.spring(response: 0.30, dampingFraction: 0.82)) {
                         selection = index
                     }
                 } label: {
-                    VStack(spacing: 5) {
+                    VStack(spacing: 4) {
                         Image(systemName: tabs[index].symbol)
                             .font(.system(size: 17, weight: .semibold))
                         Text(tabs[index].title)
                             .font(.system(size: 10, weight: .semibold, design: .rounded))
                     }
                     .foregroundStyle(selection == index ? ErosionTheme.accent : Color.secondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .frame(maxWidth: .infinity, minHeight: 53)
                     .background {
                         if selection == index {
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
                                 .fill(ErosionTheme.accent.opacity(0.11))
+                                .matchedGeometryEffect(id: "selected-tab", in: tabAnimation)
                         }
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tabs[index].title)
+                .accessibilityAddTraits(selection == index ? .isSelected : [])
             }
         }
         .padding(7)
@@ -215,6 +273,7 @@ struct ErosionTabBar: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(Color.primary.opacity(0.06), lineWidth: 1)
         }
+        .shadow(color: ErosionTheme.cardShadow, radius: 12, x: 0, y: 4)
         .padding(.horizontal, 18)
         .padding(.top, 8)
         .padding(.bottom, 5)
@@ -239,10 +298,12 @@ struct ErosionRoundIconButton: View {
             Image(systemName: symbol)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(tint)
-                .frame(width: 43, height: 43)
+                .frame(width: 44, height: 44)
                 .background(ErosionTheme.surface, in: Circle())
                 .overlay(Circle().stroke(ErosionTheme.border, lineWidth: 1))
+                .contentShape(Circle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(symbol)
     }
 }
