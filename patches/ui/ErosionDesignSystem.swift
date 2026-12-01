@@ -1,17 +1,17 @@
 import SwiftUI
 
 enum ErosionTheme {
-    static let accent = Color(red: 0.25, green: 0.55, blue: 0.78)
+    static let accent = Color(red: 0.16, green: 0.43, blue: 0.72)
     static let mint = Color(red: 0.30, green: 0.66, blue: 0.60)
     static let lavender = Color(red: 0.55, green: 0.49, blue: 0.78)
     static let apricot = Color(red: 0.88, green: 0.57, blue: 0.34)
     static let rose = Color(red: 0.82, green: 0.43, blue: 0.53)
-    static let canvas = Color(uiColor: .systemGroupedBackground)
-    static let surface = Color(uiColor: .secondarySystemGroupedBackground)
+    static let canvas = Color(uiColor: .systemBackground)
+    static let surface = Color(uiColor: .secondarySystemBackground)
     static let secondarySurface = Color(uiColor: .tertiarySystemGroupedBackground)
-    static let border = Color.primary.opacity(0.055)
-    static let cardShadow = Color.black.opacity(0.035)
-    static let cardRadius: CGFloat = 22
+    static let border = Color.primary.opacity(0.075)
+    static let cardShadow = Color.clear
+    static let cardRadius: CGFloat = 18
 }
 
 struct ErosionCard<Content: View>: View {
@@ -32,7 +32,7 @@ struct ErosionCard<Content: View>: View {
                 RoundedRectangle(cornerRadius: ErosionTheme.cardRadius, style: .continuous)
                     .stroke(ErosionTheme.border, lineWidth: 1)
             }
-            .shadow(color: ErosionTheme.cardShadow, radius: 11, x: 0, y: 4)
+            .shadow(color: ErosionTheme.cardShadow, radius: 0, x: 0, y: 0)
     }
 }
 
@@ -53,7 +53,7 @@ struct ErosionSectionHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(.system(.title3, design: .rounded).weight(.bold))
+                .font(.system(.headline, design: .rounded).weight(.bold))
                 .foregroundStyle(.primary)
             if let subtitle, !subtitle.isEmpty {
                 Text(subtitle)
@@ -64,7 +64,7 @@ struct ErosionSectionHeader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 2)
-        .padding(.top, 3)
+        .padding(.top, 1)
     }
 }
 
@@ -115,14 +115,14 @@ struct ErosionNoticeCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(16)
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(tint.opacity(0.18), lineWidth: 1)
         }
-        .shadow(color: ErosionTheme.cardShadow, radius: 9, x: 0, y: 3)
+        .shadow(color: ErosionTheme.cardShadow, radius: 0, x: 0, y: 0)
     }
 }
 
@@ -163,9 +163,9 @@ struct ErosionFeatureCard<Destination: View>: View {
                         Spacer(minLength: 4)
                         arrowIndicator
                     }
-                    .padding(.horizontal, 15)
-                    .padding(.vertical, 14)
-                    .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
+                    .padding(.horizontal, 13)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
                 } else {
                     VStack(alignment: .leading, spacing: 11) {
                         HStack {
@@ -178,16 +178,16 @@ struct ErosionFeatureCard<Destination: View>: View {
                             subtitleLabel
                         }
                     }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, minHeight: 132, alignment: .leading)
+                    .padding(13)
+                    .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
                 }
             }
-            .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 21, style: .continuous))
+            .background(ErosionTheme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 21, style: .continuous)
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .stroke(ErosionTheme.border, lineWidth: 1)
             }
-            .shadow(color: ErosionTheme.cardShadow, radius: 9, x: 0, y: 3)
+            .shadow(color: ErosionTheme.cardShadow, radius: 0, x: 0, y: 0)
             .contentShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -197,8 +197,8 @@ struct ErosionFeatureCard<Destination: View>: View {
         Image(systemName: symbol)
             .font(.system(size: 18, weight: .semibold))
             .foregroundStyle(tint)
-            .frame(width: 43, height: 43)
-            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .frame(width: 38, height: 38)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private var titleLabel: some View {
@@ -252,7 +252,7 @@ struct ErosionTabBar: View {
                             .font(.system(size: 10, weight: .semibold, design: .rounded))
                     }
                     .foregroundStyle(selection == index ? ErosionTheme.accent : Color.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 53)
+                    .frame(maxWidth: .infinity, minHeight: 47)
                     .background {
                         if selection == index {
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -267,16 +267,16 @@ struct ErosionTabBar: View {
                 .accessibilityAddTraits(selection == index ? .isSelected : [])
             }
         }
-        .padding(7)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .padding(5)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(Color.primary.opacity(0.06), lineWidth: 1)
         }
-        .shadow(color: ErosionTheme.cardShadow, radius: 12, x: 0, y: 4)
-        .padding(.horizontal, 18)
-        .padding(.top, 8)
-        .padding(.bottom, 5)
+        .shadow(color: ErosionTheme.cardShadow, radius: 0, x: 0, y: 0)
+        .padding(.horizontal, 22)
+        .padding(.top, 6)
+        .padding(.bottom, 4)
         .background {
             LinearGradient(
                 colors: [ErosionTheme.canvas.opacity(0), ErosionTheme.canvas.opacity(0.96)],
