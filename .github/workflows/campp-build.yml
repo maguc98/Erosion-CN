@@ -1,0 +1,99 @@
+name: Build Campp unsigned IPA
+
+on:
+  push:
+    branches:
+      - build/campp-unsigned-ipa
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campp-unsigned-ipa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout build configuration
+        uses: actions/checkout@v4
+
+      - name: Checkout Campp source
+        uses: actions/checkout@v4
+        with:
+          repository: lg-li/Campp
+          ref: 2936d9a0496cc8e5fd5d316cc9924bef49617fd2
+          path: Campp
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Verify project and HDR core architecture
+        working-directory: Campp
+        run: |
+          test -f Campp.xcodeproj/project.pbxproj
+          test -f Campp.xcodeproj/xcshareddata/xcschemes/Campp.xcscheme
+          test -f Campp/Library/HDRCore.a
+          lipo -info Campp/Library/HDRCore.a
+          lipo -verify_arch arm64 Campp/Library/HDRCore.a
+
+      - name: Install CocoaPods
+        run: |
+          if ! command -v pod >/dev/null 2>&1; then
+            sudo gem install cocoapods --no-document
+          fi
+          pod --version
+
+      - name: Resolve CocoaPods dependencies
+        working-directory: Campp
+        run: |
+          pod install --repo-update --verbose
+
+      - name: Build unsigned iOS archive
+        working-directory: Campp
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace Campp.xcworkspace \
+            -scheme Campp \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/Campp.xcarchive" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            SWIFT_VERSION=5.0 \
+            IPHONEOS_DEPLOYMENT_TARGET=13.0 \
+            ENABLE_BITCODE=NO \
+            archive 2>&1 | tee "$PWD/build-campp.log"
+
+      - name: Package unsigned IPA
+        working-directory: Campp
+        run: |
+          set -euo pipefail
+          APP_PATH="$PWD/build/Campp.xcarchive/Products/Applications/Campp.app"
+          test -d "$APP_PATH"
+          lipo -verify_arch arm64 "$APP_PATH/Campp"
+          mkdir -p "$PWD/ipa/Payload"
+          cp -R "$APP_PATH" "$PWD/ipa/Payload/Campp.app"
+          cd "$PWD/ipa"
+          /usr/bin/zip -qry "$PWD/../Campp-unsigned.ipa" Payload
+          cd ..
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP_PATH/Info.plist" || true
+          ls -lh Campp-unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Campp-unsigned-IPA
+          path: Campp/Campp-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
